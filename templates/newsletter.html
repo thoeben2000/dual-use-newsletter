@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dual-Use Daily | {{ date }}</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #f4f5f7; font-family: Georgia, 'Times New Roman', serif; }
+    .wrap { max-width: 660px; margin: 0 auto; background: #fff; }
+
+    /* Header */
+    .header {
+      background: #0b1e3d;
+      color: #fff;
+      padding: 40px 36px 32px;
+    }
+    .header .eyebrow {
+      font-family: -apple-system, sans-serif;
+      font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+      color: #7eb3f5; margin-bottom: 10px;
+    }
+    .header h1 {
+      font-size: 30px; font-weight: 700; letter-spacing: -0.5px;
+      line-height: 1.15; color: #fff;
+    }
+    .header .tagline {
+      font-family: -apple-system, sans-serif;
+      font-size: 13px; color: #8fa7c8; margin-top: 8px;
+    }
+    .header .meta {
+      font-family: -apple-system, sans-serif;
+      margin-top: 18px; display: flex; gap: 18px; align-items: center;
+    }
+    .header .date-badge {
+      font-size: 12px; color: #7eb3f5;
+      border: 1px solid #2a4a7a; padding: 4px 12px; border-radius: 20px;
+    }
+    .header .count-badge {
+      font-size: 12px; color: #8fa7c8;
+    }
+
+    /* Story item */
+    .story {
+      padding: 28px 36px;
+      border-bottom: 1px solid #edf0f3;
+    }
+    .story:last-of-type { border-bottom: none; }
+
+    .story-header {
+      display: flex; align-items: flex-start; gap: 14px; margin-bottom: 10px;
+    }
+    .rank {
+      font-family: -apple-system, sans-serif;
+      font-size: 22px; font-weight: 800; color: #d0daea;
+      min-width: 32px; line-height: 1;
+      padding-top: 2px;
+    }
+    .story h2 {
+      font-size: 18px; font-weight: 700; line-height: 1.35;
+      color: #0b1e3d;
+    }
+    .story h2 a {
+      color: #0b1e3d; text-decoration: none;
+    }
+    .story h2 a:hover { color: #1a56b0; text-decoration: underline; }
+
+    .summary {
+      font-size: 15px; line-height: 1.65; color: #3d4a5c;
+      margin-left: 46px; margin-bottom: 10px;
+    }
+
+    .story-footer {
+      margin-left: 46px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .source-tag {
+      font-family: -apple-system, sans-serif;
+      font-size: 10px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 1px; padding: 2px 8px; border-radius: 3px;
+      background: #eef3fb; color: #1a56b0;
+    }
+    .read-more {
+      font-family: -apple-system, sans-serif;
+      font-size: 12px; color: #1a56b0; text-decoration: none;
+      font-weight: 600;
+    }
+    .read-more:hover { text-decoration: underline; }
+
+    /* Divider between sections */
+    .section-label {
+      font-family: -apple-system, sans-serif;
+      font-size: 10px; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: #8fa7c8;
+      background: #f4f7fb;
+      padding: 10px 36px;
+      border-top: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    /* Footer */
+    .footer {
+      background: #0b1e3d; color: #8fa7c8;
+      padding: 28px 36px; text-align: center;
+      font-family: -apple-system, sans-serif; font-size: 12px; line-height: 1.7;
+    }
+    .footer a { color: #7eb3f5; text-decoration: none; }
+    .footer .powered {
+      margin-top: 10px; font-size: 11px; color: #4a6080;
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="header">
+    <div class="eyebrow">European Defense &amp; Deep Tech Intelligence</div>
+    <h1>Dual-Use Daily</h1>
+    <div class="tagline">The top stories shaping Europe's dual-use startup ecosystem</div>
+    <div class="meta">
+      <span class="date-badge">{{ date }}</span>
+      <span class="count-badge">Top {{ stories|length }} stories selected by AI</span>
+    </div>
+  </div>
+
+  <div class="section-label">Today's Top Stories</div>
+
+  {% for story in stories %}
+  <div class="story">
+    <div class="story-header">
+      <div class="rank">{{ "%02d"|format(story.rank) }}</div>
+      <h2><a href="{{ story.url }}" target="_blank">{{ story.headline }}</a></h2>
+    </div>
+    <p class="summary">{{ story.summary }}</p>
+    <div class="story-footer">
+      <span class="source-tag">{{ story.source }}</span>
+      <a class="read-more" href="{{ story.url }}" target="_blank">Read full story &rarr;</a>
+    </div>
+  </div>
+  {% endfor %}
+
+  <div class="footer">
+    <p><strong style="color:#fff;">Dual-Use Daily</strong> &mdash; {{ date }}</p>
+    <p>Covering Europe's defense tech, deep tech &amp; dual-use startup ecosystem.</p>
+    <p>Sources: Sifted, EU Startups, Breaking Defense, Defense One, Defense News,<br>
+    The Recursive, SpaceNews, NATO DIANA, European Defence Fund &amp; more.</p>
+    <div class="powered">Curated by Claude AI &bull; Anthropic</div>
+  </div>
+
+</div>
+</body>
+</html>
